@@ -267,21 +267,15 @@ var relativebase = "./";
         }
 
         /*
-          calculate relative base for deep directory cases
+          The relative base is computed at build time by Jekyll (see
+          _includes/calculate_relative_base.html) and passed in via the
+          `relativebase` option. Deriving it from the number of slashes in
+          window.location breaks when the site is served from a subpath
+          (e.g. https://<user>.github.io/<repo>/).
         */
-        const own_url = window.location.href;
-        var countOfSlashes = (own_url.match(/\//g) || []).length;
-        var minimumSlashes = 3;
-        if (own_url.includes("/ipfs/")){
-          minimumSlashes = 5;
+        if (typeof _options.relativebase === 'string') {
+          relativebase = _options.relativebase
         }
-        if (countOfSlashes > minimumSlashes){
-            relativebase = "";
-            var i = 0;
-            for (i=minimumSlashes; i < countOfSlashes; i++){
-                relativebase = relativebase + "../";
-            }
-          }
 
         options = utils.merge(options, _options)
 
